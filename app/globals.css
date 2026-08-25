@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-fraunces);
+  --font-sans: var(--font-work-sans);
+  --font-mono: var(--font-plex-mono);
+
+  --color-ink: #12312e;
+  --color-ink-soft: #47615d;
+  --color-forest: #08201d;
+  --color-forest-mid: #123c3d;
+  --color-paper: #faf6ee;
+  --color-paper-deep: #f1e8d6;
+  --color-paper-line: #e4d9c2;
+  --color-gold: #e4a335;
+  --color-gold-soft: #f3cd84;
+  --color-clay: #b14a2e;
+  --color-clay-soft: #d97f5f;
+  --color-sage: #6f8f76;
+  --color-white: #ffffff;
+
+  --shadow-soft: 0 20px 60px -20px rgba(18, 49, 46, 0.25);
+  --shadow-card: 0 12px 32px -12px rgba(18, 49, 46, 0.16);
+
+  --radius-card: 20px;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-forest);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  }
+
+  .section-y {
+    padding-block: clamp(4.5rem, 9vw, 7.5rem);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-clay);
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 26px;
+    height: 1px;
+    background: currentColor;
+    display: inline-block;
+  }
+
+  .eyebrow.on-dark {
+    color: var(--color-gold-soft);
+  }
+
+  .horizon {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      60% 60% at 50% 100%,
+      rgba(228, 163, 53, 0.55) 0%,
+      rgba(177, 74, 46, 0.22) 38%,
+      rgba(8, 32, 29, 0) 72%
+    );
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .noise-dark {
+    background-image: radial-gradient(
+      rgba(250, 246, 238, 0.05) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+
+  .noise-light {
+    background-image: radial-gradient(
+      rgba(18, 49, 46, 0.04) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+}
+
+/* Scroll reveal — driven by .reveal / .in-view classes controlled in JS */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 0.75, 0.28, 1),
+    transform 0.8s cubic-bezier(0.22, 0.75, 0.28, 1);
+  transition-delay: var(--reveal-delay, 0s);
+  will-change: opacity, transform;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal.fade-left {
+  transform: translateX(-36px);
+}
+
+.reveal.fade-right {
+  transform: translateX(36px);
+}
+
+.reveal.fade-left.in-view,
+.reveal.fade-right.in-view {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Gentle float for decorative shapes */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-20px) translateX(8px);
+  }
+}
+
+.animate-float {
+  animation: float 9s ease-in-out infinite;
+}
+
+/* Marquee-like subtle scroll for the accent divider (optional) */
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}

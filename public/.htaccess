@@ -1,0 +1,10 @@
+# Force HTTPS for everyone
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Hostinger automatically serves directory index.html
+# (each page is exported as /about/index.html etc.), so no
+# additional rewrite rules are needed for the clean URLs.
