@@ -40,8 +40,6 @@ const customEndpoint =
   process.env.NEXT_PUBLIC_WEBINAR_FORM_ENDPOINT?.trim() ||
   process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim();
 
-const formSubmitEndpoint = `https://formsubmit.co/ajax/${organization.email}`;
-
 export default function WebinarRegistration({ webinar }: { webinar: Webinar }) {
   const [fields, setFields] = useState(initialFields);
   const [reminderPref, setReminderPref] = useState<ReminderPreference>("both");
@@ -113,82 +111,52 @@ export default function WebinarRegistration({ webinar }: { webinar: Webinar }) {
 
     setStatus({ key: "submitting" });
 
-    const targetEndpoint = customEndpoint || formSubmitEndpoint;
-    const autoResponseMessage = [
-      `Hello ${fields.name.value.trim()},`,
-      "",
-      `Thank you for registering for the Nuvia Haven Charity Foundation Live Webinar:`,
-      `${webinar.title}`,
-      `Speaker: ${webinar.speaker.name}`,
-      `Date & Time: ${webinar.dateLabel} at ${webinar.timeLabel}`,
-      "",
-      `Join Zoom Meeting: ${webinar.zoom.joinUrl}`,
-      `Meeting ID: ${webinar.zoom.meetingId}`,
-      `Passcode: ${webinar.zoom.passcode}`,
-      "",
-      `Save the date to your Google Calendar so you receive a reminder on the day:`,
-      googleCalUrl,
-      "",
-      `Warm regards,`,
-      `${organization.name}`,
-      `${organization.email} | ${organization.phone}`,
-    ].join("\n");
+    const targetEndpoint = customEndpoint || "/api/webinar-register";
 
     try {
-      const payload = customEndpoint
-        ? {
-            type: "webinar-registration",
-            webinarSlug: webinar.slug,
-            webinarTitle: webinar.title,
-            webinarDate: webinar.dateLabel,
-            webinarTime: webinar.timeLabel,
-            name: fields.name.value.trim(),
-            email: fields.email.value.trim(),
-            phone: fields.phone.value.trim(),
-            reminderPreference: reminderPref,
-            question: fields.question.value.trim(),
-            zoomJoinUrl: webinar.zoom.joinUrl,
-            meetingId: webinar.zoom.meetingId,
-            passcode: webinar.zoom.passcode,
-            source: "nuvia-haven-website",
-          }
-        : {
-            name: fields.name.value.trim(),
-            email: fields.email.value.trim(),
-            _replyto: fields.email.value.trim(),
-            phone: fields.phone.value.trim() || "Not provided",
-            reminderPreference: reminderPref,
-            question: fields.question.value.trim() || "None",
-            webinar: `${webinar.shortTitle} (${webinar.dateLabel}, ${webinar.timeLabel})`,
-            _subject: `Webinar Registration: ${webinar.shortTitle}`,
-            _template: "table",
-            _autoresponse: autoResponseMessage,
-          };
-
       const response = await fetch(targetEndpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          type: "webinar-registration",
+          webinarSlug: webinar.slug,
+          webinarTitle: webinar.title,
+          webinarDate: webinar.dateLabel,
+          webinarTime: webinar.timeLabel,
+          name: fields.name.value.trim(),
+          email: fields.email.value.trim(),
+          phone: fields.phone.value.trim(),
+          reminderPreference: reminderPref,
+          question: fields.question.value.trim(),
+          zoomJoinUrl: webinar.zoom.joinUrl,
+          meetingId: webinar.zoom.meetingId,
+          passcode: webinar.zoom.passcode,
+          source: "nuvia-haven-website",
+        }),
       });
 
-      if (!response.ok) {
-        throw new Error(`Request failed with status ${response.status}`);
+      const data = (await response.json().catch(() => null)) as
+        | { ok?: boolean; error?: string }
+        | null;
+
+      if (!response.ok || data?.ok === false) {
+        throw new Error(
+          data?.error || `Request failed with status ${response.status}`
+        );
       }
 
-      const data = (await response.json().catch(() => null)) as
-        | { success?: boolean | string }
-        | null;
-      const delivered =
-        data?.success === undefined ||
-        data.success === true ||
-        data.success === "true";
-
-      setStatus({ key: "registered", emailSent: delivered });
-    } catch {
-      setStatus({ key: "registered", emailSent: false });
+      setStatus({ key: "registered", emailSent: true });
+    } catch (err) {
+      setStatus({
+        key: "error",
+        message:
+          err instanceof Error && err.message
+            ? `${err.message} You can still add the event directly to your Google Calendar below.`
+            : "We could not send your confirmation email right now. Please try again or add the event to your Google Calendar below.",
+      });
     }
   };
 
