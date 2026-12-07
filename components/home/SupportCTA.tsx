@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import SectionBackdrop from "@/components/SectionBackdrop";
 import { IconHeartHand, IconHands, IconGlobe } from "@/components/icons";
 import { organization } from "@/lib/organization";
 
@@ -27,6 +28,7 @@ const ways = [
 export default function SupportCTA() {
   return (
     <section className="section-y relative overflow-hidden bg-orange text-cream">
+      <SectionBackdrop variant="orange" />
       <div className="container-x relative z-10">
         <Reveal className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-forest-deep/15 px-4 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-cream">

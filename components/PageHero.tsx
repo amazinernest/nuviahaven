@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import SectionBackdrop from "@/components/SectionBackdrop";
 
 type PageHeroProps = {
   breadcrumb: string;
@@ -17,7 +18,7 @@ export default function PageHero({
 }: PageHeroProps) {
   return (
     <section className="relative overflow-hidden bg-forest pb-16 pt-36 text-cream lg:pb-24 lg:pt-44">
-      <div className="noise-dark absolute inset-0" aria-hidden />
+      <SectionBackdrop variant="forest" />
       <div className="container-x relative z-10">
         <Reveal>
           <nav

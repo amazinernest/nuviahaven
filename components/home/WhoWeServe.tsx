@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import SectionBackdrop from "@/components/SectionBackdrop";
 import { IconArrowRight } from "@/components/icons";
 import { images } from "@/lib/images";
 
@@ -25,8 +26,9 @@ const areas = [
 
 export default function WhoWeServe() {
   return (
-    <section className="section-y bg-cream-deep">
-      <div className="container-x">
+    <section className="section-y relative overflow-hidden bg-cream-deep">
+      <SectionBackdrop variant="cream" />
+      <div className="container-x relative z-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Reveal className="max-w-2xl">
             <span className="eyebrow">Whom We Serve</span>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
+import SectionBackdrop from "@/components/SectionBackdrop";
 import WhoWeServe from "@/components/home/WhoWeServe";
 import SupportCTA from "@/components/home/SupportCTA";
 import WorkPillars from "@/components/work/WorkPillars";
@@ -26,7 +27,7 @@ export default function OurWorkPage() {
       <WorkPrograms />
 
       <section className="section-y relative overflow-hidden bg-forest-deep text-cream">
-        <div className="noise-dark absolute inset-0" aria-hidden />
+        <SectionBackdrop variant="deep" />
         <div className="container-x relative z-10">
           <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
             <Reveal variant="fade-right">

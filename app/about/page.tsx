@@ -3,6 +3,7 @@ import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import CTAButton from "@/components/CTAButton";
 import Reveal from "@/components/Reveal";
+import SectionBackdrop from "@/components/SectionBackdrop";
 import SectionHeading from "@/components/SectionHeading";
 import TeamPhoto from "@/components/TeamPhoto";
 import WhoWeServe from "@/components/home/WhoWeServe";
@@ -145,7 +146,7 @@ export default function AboutPage() {
 
       {/* Vision & Mission */}
       <section className="section-y relative overflow-hidden bg-forest-deep text-cream">
-        <div className="noise-dark absolute inset-0" aria-hidden />
+        <SectionBackdrop variant="deep" />
         <div className="container-x relative z-10">
           <Reveal>
             <SectionHeading

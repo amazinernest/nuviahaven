@@ -1,5 +1,6 @@
 import CTAButton from "@/components/CTAButton";
 import Reveal from "@/components/Reveal";
+import SectionBackdrop from "@/components/SectionBackdrop";
 import TeamPhoto from "@/components/TeamPhoto";
 import { team } from "@/lib/team";
 
@@ -7,8 +8,9 @@ export default function Team() {
   const featured = team.slice(0, 3);
 
   return (
-    <section className="section-y bg-forest text-cream">
-      <div className="container-x">
+    <section className="section-y relative overflow-hidden bg-forest text-cream">
+      <SectionBackdrop variant="forest" />
+      <div className="container-x relative z-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <Reveal className="max-w-2xl">
             <span className="eyebrow on-dark">Our People</span>

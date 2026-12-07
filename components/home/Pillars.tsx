@@ -1,11 +1,13 @@
 import Reveal from "@/components/Reveal";
+import SectionBackdrop from "@/components/SectionBackdrop";
 import CTAButton from "@/components/CTAButton";
 import { pillars } from "@/lib/pillars";
 
 export default function Pillars() {
   return (
-    <section className="section-y bg-cream">
-      <div className="container-x">
+    <section className="section-y relative overflow-hidden bg-cream">
+      <SectionBackdrop variant="cream" />
+      <div className="container-x relative z-10">
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <Reveal className="lg:sticky lg:top-28 lg:self-start">
             <span className="eyebrow">Our Framework</span>

@@ -1,12 +1,14 @@
 import Reveal from "@/components/Reveal";
+import SectionBackdrop from "@/components/SectionBackdrop";
 import SectionHeading from "@/components/SectionHeading";
 import ContactForm from "@/components/forms/ContactForm";
 import { ContactInfoGrid } from "@/components/contact/ContactInfo";
 
 export default function ContactSection() {
   return (
-    <section className="section-y bg-cream">
-      <div className="container-x">
+    <section className="section-y relative overflow-hidden bg-cream">
+      <SectionBackdrop variant="cream" />
+      <div className="container-x relative z-10">
         <div className="grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <Reveal variant="fade-left">
             <SectionHeading

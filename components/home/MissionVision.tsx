@@ -1,10 +1,11 @@
 import Reveal from "@/components/Reveal";
+import SectionBackdrop from "@/components/SectionBackdrop";
 import { organization } from "@/lib/organization";
 
 export default function MissionVision() {
   return (
     <section className="section-y relative overflow-hidden bg-forest-deep text-cream">
-      <div className="noise-dark absolute inset-0" aria-hidden />
+      <SectionBackdrop variant="deep" />
       <div className="container-x relative z-10">
         <Reveal className="max-w-3xl">
           <span className="eyebrow on-dark">Why We Exist</span>
