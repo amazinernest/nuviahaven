@@ -148,7 +148,17 @@ export default function Footer() {
           <p>
             Copyright &copy; {year} {organization.name}. All rights reserved.
           </p>
-          <p>Designed with care in {organization.location}</p>
+          <p>
+            Designed and developed by{" "}
+            <a
+              href="https://www.e65web.com.ng/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-lime underline-offset-4 transition-colors hover:underline"
+            >
+              e65web
+            </a>
+          </p>
         </div>
       </div>
     </footer>
