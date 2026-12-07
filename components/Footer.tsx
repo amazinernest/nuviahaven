@@ -83,9 +83,6 @@ export default function Footer() {
                   <FooterLink href={item.href}>{item.label}</FooterLink>
                 </li>
               ))}
-              <li>
-                <FooterLink href="/gallery">Gallery</FooterLink>
-              </li>
             </ul>
           </nav>
 
