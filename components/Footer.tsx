@@ -49,18 +49,27 @@ export default function Footer() {
               {organization.tagline}
             </p>
             <div className="mt-6 flex gap-3">
-              {organization.socials.map((social) =>
-                social.href ? (
+              {organization.socials.map((social) => {
+                if (!social.href) return null;
+                const icon =
+                  social.label === "Instagram"
+                    ? socialIcons.instagram
+                    : social.label === "Facebook"
+                      ? socialIcons.facebook
+                      : socialIcons.twitter;
+                return (
                   <a
                     key={social.label}
                     href={social.href}
-                    aria-label={social.label}
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-paper/25 transition-all duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-gold hover:text-forest"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${organization.shortName} on ${social.label}`}
+                    className="flex h-10 w-10 items-center justify-center rounded-full border border-cream/25 text-cream transition-all duration-300 hover:-translate-y-0.5 hover:border-lime hover:bg-lime hover:text-forest-deep"
                   >
-                    {socialIcons.twitter}
+                    <span className="h-4 w-4">{icon}</span>
                   </a>
-                ) : null
-              )}
+                );
+              })}
             </div>
           </div>
 
