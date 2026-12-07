@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 type CTAButtonProps = {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "dark" | "outline" | "light";
+  variant?: "primary" | "lime" | "dark" | "outline" | "light";
   size?: "md" | "lg";
   withArrow?: boolean;
   className?: string;
@@ -14,17 +14,20 @@ type CTAButtonProps = {
 
 const styles: Record<string, string> = {
   primary:
-    "bg-gold text-forest hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-10px_rgba(228,163,53,0.55)]",
-  dark: "bg-ink text-paper hover:-translate-y-0.5 hover:shadow-soft",
+    "bg-orange text-cream hover:-translate-y-0.5 hover:bg-forest-deep hover:text-cream hover:shadow-soft",
+  lime:
+    "bg-lime text-forest-deep hover:-translate-y-0.5 hover:bg-cream hover:text-forest-deep hover:shadow-soft",
+  dark:
+    "bg-forest-deep text-cream hover:-translate-y-0.5 hover:bg-orange hover:text-cream hover:shadow-soft",
   outline:
-    "bg-transparent text-ink border border-ink-soft hover:bg-ink hover:text-paper hover:-translate-y-0.5",
+    "bg-transparent text-forest-deep border border-forest-deep/30 hover:bg-forest-deep hover:text-cream hover:border-forest-deep hover:-translate-y-0.5",
   light:
-    "bg-transparent text-paper border border-paper/40 hover:bg-paper/10 hover:border-paper/75 hover:-translate-y-0.5",
+    "bg-transparent text-cream border border-cream/35 hover:bg-cream hover:text-forest-deep hover:border-cream hover:-translate-y-0.5",
 };
 
 const sizes: Record<string, string> = {
-  md: "px-6 py-3.5 text-sm",
-  lg: "px-8 py-4 text-base",
+  md: "px-6 py-3 text-sm",
+  lg: "px-7 py-3.5 text-[0.95rem]",
 };
 
 export default function CTAButton({
@@ -39,7 +42,7 @@ export default function CTAButton({
     <Link
       href={href}
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 will-change-transform",
+        "group inline-flex items-center justify-center gap-2.5 rounded-full font-semibold tracking-tight transition-all duration-300 will-change-transform",
         styles[variant],
         sizes[size],
         className

@@ -5,11 +5,10 @@ import CTAButton from "@/components/CTAButton";
 import Reveal from "@/components/Reveal";
 import SectionHeading from "@/components/SectionHeading";
 import TeamPhoto from "@/components/TeamPhoto";
-import PillarsGrid from "@/components/PillarsGrid";
 import WhoWeServe from "@/components/home/WhoWeServe";
 import SupportCTA from "@/components/home/SupportCTA";
-import { images } from "@/lib/images";
 import { organization } from "@/lib/organization";
+import { pillars } from "@/lib/pillars";
 import { team } from "@/lib/team";
 
 export const metadata: Metadata = {
@@ -29,32 +28,42 @@ export default function AboutPage() {
         lede="Nuvia Haven is a Nigerian charity foundation serving vulnerable children and older people — from a belief that every life deserves a fair chance."
       />
 
-      <section className="section-y bg-paper">
+      {/* Who We Are */}
+      <section className="section-y bg-cream">
         <div className="container-x">
           <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
             <Reveal variant="fade-left">
-              <div className="relative flex h-[380px] items-end sm:h-[420px]">
-                <Image
-                  src="/images/organization/haven-team-building.jpg"
-                  alt="Nuvia Haven official team standing outside foundation building"
-                  fill
-                  sizes="(max-width: 1024px) 90vw, 45vw"
-                  className="left-0 top-0 h-[62%] w-[62%] rounded-2xl object-cover shadow-card"
-                />
-                <Image
-                  src="/images/organization/elderly-care-gathering.jpg"
-                  alt="Elderly community members receiving care"
-                  fill
-                  sizes="(max-width: 1024px) 90vw, 45vw"
-                  className="bottom-0 right-0 h-[50%] w-[52%] rounded-2xl border-[6px] border-paper object-cover shadow-card"
-                />
+              <div className="grid grid-cols-12 gap-4">
+                <div className="col-span-9 overflow-hidden rounded-3xl border border-forest-deep/10 shadow-card">
+                  <div className="relative aspect-[4/3]">
+                    <Image
+                      src="/images/organization/haven-team-building.jpg"
+                      alt="Nuvia Haven official team standing outside foundation building"
+                      fill
+                      sizes="(max-width: 1024px) 75vw, 36vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+                <div className="col-span-8 col-start-5 -mt-12 overflow-hidden rounded-3xl border-4 border-cream shadow-soft">
+                  <div className="relative aspect-[16/10]">
+                    <Image
+                      src="/images/organization/elderly-care-gathering.jpg"
+                      alt="Elderly community members receiving care"
+                      fill
+                      sizes="(max-width: 1024px) 70vw, 32vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
               </div>
             </Reveal>
+
             <Reveal variant="fade-right">
-              <span className="eyebrow">Who We Are</span>
-              <h2 className="mt-4 text-balance font-display text-3xl sm:text-4xl lg:text-[2.7rem]">
-                A nonprofit that stands with those who need it most
-              </h2>
+              <SectionHeading
+                eyebrow="Who We Are"
+                title="A nonprofit that stands with those who need it most"
+              />
               <p className="mt-6 text-lg leading-relaxed text-ink-soft">
                 {organization.description}
               </p>
@@ -68,14 +77,15 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section-y bg-paper-deep">
+      {/* Our Aim & SDGs */}
+      <section className="section-y bg-cream-deep">
         <div className="container-x">
-          <div className="grid gap-14 lg:grid-cols-2 lg:gap-20">
+          <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
             <Reveal variant="fade-right">
-              <span className="eyebrow">Our Aim</span>
-              <h2 className="mt-4 text-balance font-display text-3xl sm:text-4xl lg:text-[2.7rem]">
-                What we are here to do
-              </h2>
+              <SectionHeading
+                eyebrow="Our Aim"
+                title="What we are here to do"
+              />
               <p className="mt-6 text-lg leading-relaxed text-ink-soft">
                 {organization.aim}
               </p>
@@ -85,42 +95,57 @@ export default function AboutPage() {
                 (Quality Education) &mdash; guiding how we protect health and
                 open doors to learning.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 grid gap-4 sm:grid-cols-2">
                 {organization.sdgs.map((sdg) => (
-                  <span
+                  <div
                     key={sdg.number}
-                    className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-medium text-ink shadow-soft"
+                    className="rounded-2xl border border-forest-deep/12 bg-white p-5"
                   >
-                    <span className="font-mono text-gold-soft">SDG {sdg.number}</span>
-                    {sdg.title}
-                  </span>
+                    <span className="inline-block rounded-full bg-forest px-3 py-1 font-mono text-xs font-semibold text-lime">
+                      SDG {sdg.number}
+                    </span>
+                    <h3 className="mt-3 font-display text-xl uppercase text-forest-deep">
+                      {sdg.title}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-ink-soft">{sdg.note}</p>
+                  </div>
                 ))}
               </div>
             </Reveal>
+
             <Reveal variant="fade-left">
-              <div className="relative flex h-[360px] items-end sm:h-[400px]">
-                <Image
-                  src="/images/organization/youth-community-bridge.jpg"
-                  alt="Outreach team supporting street connected children under overpass"
-                  fill
-                  sizes="(max-width: 1024px) 90vw, 45vw"
-                  className="left-0 top-0 h-[60%] w-[62%] rounded-2xl object-cover shadow-card"
-                />
-                <Image
-                  src="/images/organization/youth-outreach-underpass.jpg"
-                  alt="Research assistant outreach session under bridge"
-                  fill
-                  sizes="(max-width: 1024px) 90vw, 45vw"
-                  className="bottom-0 right-0 h-[48%] w-[50%] rounded-2xl border-[6px] border-paper object-cover shadow-card"
-                />
+              <div className="grid grid-cols-12 gap-4">
+                <div className="col-span-9 overflow-hidden rounded-3xl border border-forest-deep/10 shadow-card">
+                  <div className="relative aspect-[4/3]">
+                    <Image
+                      src="/images/organization/youth-community-bridge.jpg"
+                      alt="Outreach team supporting street connected children under overpass"
+                      fill
+                      sizes="(max-width: 1024px) 75vw, 36vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
+                <div className="col-span-8 col-start-5 -mt-12 overflow-hidden rounded-3xl border-4 border-cream-deep shadow-soft">
+                  <div className="relative aspect-[16/10]">
+                    <Image
+                      src="/images/organization/youth-outreach-underpass.jpg"
+                      alt="Research assistant outreach session under bridge"
+                      fill
+                      sizes="(max-width: 1024px) 70vw, 32vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </div>
               </div>
             </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="section-y relative overflow-hidden bg-forest text-paper">
-        <div className="horizon" aria-hidden />
+      {/* Vision & Mission */}
+      <section className="section-y relative overflow-hidden bg-forest-deep text-cream">
+        <div className="noise-dark absolute inset-0" aria-hidden />
         <div className="container-x relative z-10">
           <Reveal>
             <SectionHeading
@@ -132,30 +157,37 @@ export default function AboutPage() {
           </Reveal>
           <div className="mt-14 grid gap-8 lg:grid-cols-2">
             <Reveal>
-              <article className="h-full rounded-3xl border border-paper/15 bg-paper/5 p-9 lg:p-11">
-                <span className="mb-4 block font-mono text-xs uppercase tracking-[0.16em] text-gold-soft">
-                  Vision
-                </span>
-                <p className="text-balance font-display text-2xl leading-snug lg:text-[1.8rem]">
-                  {organization.vision}
-                </p>
+              <article className="flex h-full flex-col justify-between rounded-3xl border border-cream/15 bg-forest/70 p-9 lg:p-11">
+                <div>
+                  <span className="mb-4 block font-mono text-xs uppercase tracking-[0.16em] text-lime">
+                    Vision
+                  </span>
+                  <p className="text-balance font-serif text-2xl italic leading-snug text-cream sm:text-3xl">
+                    &ldquo;{organization.vision}&rdquo;
+                  </p>
+                </div>
+                <div className="mt-8 h-1 w-16 rounded-full bg-lime" aria-hidden />
               </article>
             </Reveal>
             <Reveal delay={0.12}>
-              <article className="h-full rounded-3xl border border-paper/15 bg-paper/5 p-9 lg:p-11">
-                <span className="mb-4 block font-mono text-xs uppercase tracking-[0.16em] text-gold-soft">
-                  Mission
-                </span>
-                <p className="leading-relaxed text-paper/90">
-                  {organization.mission}
-                </p>
+              <article className="flex h-full flex-col justify-between rounded-3xl border border-cream/15 bg-cream/5 p-9 lg:p-11">
+                <div>
+                  <span className="mb-4 block font-mono text-xs uppercase tracking-[0.16em] text-orange">
+                    Mission
+                  </span>
+                  <p className="text-lg leading-relaxed text-cream/90">
+                    {organization.mission}
+                  </p>
+                </div>
+                <div className="mt-8 h-1 w-16 rounded-full bg-orange" aria-hidden />
               </article>
             </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="section-y bg-paper">
+      {/* Core Values */}
+      <section className="section-y bg-cream">
         <div className="container-x">
           <Reveal>
             <SectionHeading
@@ -166,13 +198,15 @@ export default function AboutPage() {
           </Reveal>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {organization.coreValues.map((value, i) => (
-              <Reveal key={value.title} delay={(i % 3) * 0.1}>
-                <article className="h-full rounded-3xl border border-paper-line bg-white p-8 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-card">
-                  <span className="font-mono text-xs text-gold-soft">
+              <Reveal key={value.title} delay={(i % 3) * 0.08}>
+                <article className="h-full rounded-3xl border border-forest-deep/12 bg-white p-8 transition-all duration-300 hover:-translate-y-1 hover:border-forest-deep/30 hover:shadow-card">
+                  <span className="font-mono text-xs font-semibold text-orange">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="mt-3 font-display text-xl">{value.title}</h3>
-                  <p className="mt-2 text-[0.97rem] leading-relaxed text-ink-soft">
+                  <h3 className="mt-3 font-display text-2xl uppercase text-forest-deep">
+                    {value.title}
+                  </h3>
+                  <p className="mt-2.5 text-[0.98rem] leading-relaxed text-ink-soft">
                     {value.description}
                   </p>
                 </article>
@@ -182,64 +216,100 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section-y bg-paper-deep">
+      {/* 5 Core Service Pillars */}
+      <section className="section-y bg-cream-deep">
         <div className="container-x">
-          <Reveal>
-            <SectionHeading
-              eyebrow="How We Work"
-              title="Our 5 core service pillars"
-              lede="The consistent framework behind everything we deliver."
-            />
-          </Reveal>
-          <div className="mt-14">
-            <PillarsGrid
-              cta={{
-                title: "Want to know more?",
-                body: "Explore each pillar in detail on our Work page.",
-                label: "Our Work",
-                href: "/our-work",
-              }}
-            />
+          <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+            <Reveal className="lg:sticky lg:top-28 lg:self-start">
+              <SectionHeading
+                eyebrow="How We Work"
+                title="Our 5 core service pillars"
+                lede="The consistent framework behind everything we deliver."
+              />
+              <div className="mt-8 rounded-3xl bg-forest-deep p-8 text-cream">
+                <h3 className="font-display text-2xl uppercase text-cream">
+                  Want to know more?
+                </h3>
+                <p className="mt-2.5 text-[0.97rem] leading-relaxed text-cream/80">
+                  Explore each pillar and our six active programs in detail on
+                  our Work page.
+                </p>
+                <div className="mt-6">
+                  <CTAButton href="/our-work" variant="lime" withArrow>
+                    Our Work
+                  </CTAButton>
+                </div>
+              </div>
+            </Reveal>
+
+            <div className="divide-y divide-forest-deep/15 border-y border-forest-deep/15">
+              {pillars.map((pillar, i) => (
+                <Reveal key={pillar.slug} delay={i * 0.06}>
+                  <article className="py-7">
+                    <div className="flex items-start gap-5">
+                      <span className="font-mono text-sm font-semibold text-orange">
+                        0{i + 1}
+                      </span>
+                      <div>
+                        <h3 className="font-display text-2xl uppercase text-forest-deep">
+                          {pillar.title}
+                        </h3>
+                        <p className="mt-2 leading-relaxed text-ink-soft">
+                          {pillar.summary}
+                        </p>
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       <WhoWeServe />
 
-      <section className="section-y bg-paper">
+      {/* Leadership */}
+      <section className="section-y bg-forest text-cream">
         <div className="container-x">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Leadership"
-              title="The people who lead our work"
-              lede="Guided by founders and advisors deeply committed to vulnerable children and older people."
-            />
-          </Reveal>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <Reveal>
+              <SectionHeading
+                dark
+                eyebrow="Leadership"
+                title="The people who lead our work"
+                lede="Guided by founders and advisors deeply committed to vulnerable children and older people."
+              />
+            </Reveal>
+            <Reveal delay={0.12}>
+              <CTAButton href="/team" variant="lime" withArrow>
+                Meet the whole team
+              </CTAButton>
+            </Reveal>
+          </div>
+
+          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {leadership.map((member, i) => (
               <Reveal key={member.id} delay={i * 0.1}>
-                <article className="group">
+                <article className="rounded-3xl border border-cream/15 bg-forest-deep/45 p-5">
                   <TeamPhoto
                     src={member.photo}
                     alt={`Portrait of ${member.name}`}
                     name={member.name}
                   />
-                  <span className="mt-4 block font-mono text-xs uppercase tracking-[0.12em] text-clay">
+                  <span className="mt-5 block font-mono text-xs uppercase tracking-[0.14em] text-lime">
                     {member.role}
                   </span>
-                  <h3 className="mt-1 font-display text-xl">{member.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                  <h3 className="mt-1.5 font-display text-2xl uppercase text-cream">
+                    {member.name}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-cream/75">
                     {member.bio}
                   </p>
                 </article>
               </Reveal>
             ))}
           </div>
-          <Reveal className="mt-12 text-center">
-            <CTAButton href="/team" variant="dark" withArrow>
-              Meet the whole team
-            </CTAButton>
-          </Reveal>
         </div>
       </section>
 

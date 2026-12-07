@@ -6,6 +6,7 @@ import { images } from "@/lib/images";
 
 const areas = [
   {
+    index: "01",
     title: "Vulnerable Children",
     href: "/children",
     image: images.heroChildren,
@@ -13,6 +14,7 @@ const areas = [
     note: "Street-connected children deserve protection, learning, and a real chance to thrive.",
   },
   {
+    index: "02",
     title: "Older People",
     href: "/older-people",
     image: images.olderCare,
@@ -23,27 +25,31 @@ const areas = [
 
 export default function WhoWeServe() {
   return (
-    <section className="section-y bg-paper-deep">
+    <section className="section-y bg-cream-deep">
       <div className="container-x">
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <span className="eyebrow on-dark">Whom We Serve</span>
-          <h2 className="mx-auto mt-4 max-w-2xl text-balance font-display text-3xl sm:text-4xl lg:text-[2.9rem]">
-            Two groups we walk beside, every day
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg text-ink-soft">
-            Our work centers on the people who need it most — and we are
-            committed to serving them with compassion and dignity.
-          </p>
-        </Reveal>
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <Reveal className="max-w-2xl">
+            <span className="eyebrow">Whom We Serve</span>
+            <h2 className="mt-4 text-balance font-display text-4xl uppercase leading-[1.02] text-forest-deep sm:text-5xl">
+              Two groups we walk beside, every day
+            </h2>
+          </Reveal>
+          <Reveal delay={0.1} className="max-w-md">
+            <p className="text-lg leading-relaxed text-ink-soft">
+              Our work centers on the people who need it most — and we are
+              committed to serving them with compassion and dignity.
+            </p>
+          </Reveal>
+        </div>
 
         <div className="mt-14 grid gap-8 md:grid-cols-2">
           {areas.map((area, i) => (
             <Reveal key={area.title} delay={i * 0.12}>
               <Link
                 href={area.href}
-                className="group block overflow-hidden rounded-3xl bg-paper shadow-card transition-shadow duration-500 hover:shadow-soft"
+                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-forest-deep/12 bg-cream transition-all duration-500 hover:-translate-y-1.5 hover:border-forest-deep/30 hover:shadow-soft"
               >
-                <div className="relative aspect-[16/11] overflow-hidden">
+                <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
                     src={area.image.src}
                     alt={area.image.alt}
@@ -51,26 +57,38 @@ export default function WhoWeServe() {
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-forest/70 via-transparent to-transparent" aria-hidden />
-                  <span className="absolute bottom-5 left-6 font-display text-2xl text-paper sm:text-3xl">
-                    {area.title}
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-forest-deep/80 via-forest-deep/15 to-transparent"
+                    aria-hidden
+                  />
+                  <span className="absolute left-6 top-6 rounded-full bg-lime px-3.5 py-1 font-mono text-xs font-semibold text-forest-deep">
+                    {area.index}
                   </span>
+                  <h3 className="absolute bottom-6 left-6 font-display text-3xl uppercase text-cream sm:text-4xl">
+                    {area.title}
+                  </h3>
                 </div>
-                <div className="p-8">
-                  <ul className="flex flex-wrap gap-2">
-                    {area.points.map((point) => (
-                      <li
-                        key={point}
-                        className="rounded-full border border-paper-line px-3.5 py-1 text-xs font-medium text-ink-soft"
-                      >
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-5 leading-relaxed text-ink-soft">{area.note}</p>
-                  <span className="mt-5 inline-flex items-center gap-2 font-semibold text-ink">
+
+                <div className="flex flex-1 flex-col justify-between p-8">
+                  <div>
+                    <ul className="flex flex-wrap gap-2">
+                      {area.points.map((point) => (
+                        <li
+                          key={point}
+                          className="rounded-full border border-forest-deep/15 bg-cream-deep px-3.5 py-1 text-xs font-semibold text-ink"
+                        >
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-5 text-[1.02rem] leading-relaxed text-ink-soft">
+                      {area.note}
+                    </p>
+                  </div>
+
+                  <span className="mt-7 inline-flex items-center gap-2 font-semibold text-orange transition-colors group-hover:text-forest-deep">
                     Learn more
-                    <IconArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    <IconArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
                   </span>
                 </div>
               </Link>

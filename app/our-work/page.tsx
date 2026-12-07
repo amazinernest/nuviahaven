@@ -25,25 +25,25 @@ export default function OurWorkPage() {
       <WorkPillars />
       <WorkPrograms />
 
-      <section className="section-y bg-forest text-paper">
-        <div className="horizon" aria-hidden />
+      <section className="section-y relative overflow-hidden bg-forest-deep text-cream">
+        <div className="noise-dark absolute inset-0" aria-hidden />
         <div className="container-x relative z-10">
           <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
             <Reveal variant="fade-right">
               <span className="eyebrow on-dark">Measured Against Our Aim</span>
-              <h2 className="mt-4 text-balance font-display text-3xl sm:text-4xl lg:text-[2.7rem]">
+              <h2 className="mt-4 text-balance font-display text-4xl uppercase leading-[1.02] text-cream sm:text-5xl">
                 Everything serves one aim
               </h2>
-              <p className="mt-6 text-lg leading-relaxed text-paper/85">
+              <p className="mt-6 text-lg leading-relaxed text-cream/85">
                 {organization.aim}
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 {organization.sdgs.map((sdg) => (
                   <span
                     key={sdg.number}
-                    className="inline-flex items-center gap-2 rounded-full border border-paper/15 bg-paper/5 px-4 py-2 text-sm font-medium text-paper/90"
+                    className="inline-flex items-center gap-2 rounded-full border border-cream/20 bg-forest px-4 py-2 text-sm font-medium text-cream"
                   >
-                    <span className="font-mono text-gold-soft">SDG {sdg.number}</span>
+                    <span className="font-mono text-lime">SDG {sdg.number}</span>
                     {sdg.title}
                   </span>
                 ))}
@@ -54,13 +54,13 @@ export default function OurWorkPage() {
                 {organization.impactStats.slice(0, 4).map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-3xl border border-paper/15 bg-paper/5 p-8 text-center"
+                    className="rounded-3xl border border-cream/15 bg-forest/70 p-8 text-center"
                   >
-                    <p className="font-display text-5xl text-gold-soft">
+                    <p className="font-display text-5xl font-extrabold text-lime sm:text-6xl">
                       {stat.value}
                       {stat.suffix}
                     </p>
-                    <p className="mt-3 text-sm leading-snug text-paper/80">
+                    <p className="mt-3 font-mono text-xs uppercase tracking-wider text-cream/80">
                       {stat.label}
                     </p>
                   </div>

@@ -5,7 +5,7 @@ import { ContactInfoGrid } from "@/components/contact/ContactInfo";
 
 export default function ContactSection() {
   return (
-    <section className="section-y bg-paper">
+    <section className="section-y bg-cream">
       <div className="container-x">
         <div className="grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
           <Reveal variant="fade-left">
@@ -19,7 +19,7 @@ export default function ContactSection() {
             </div>
           </Reveal>
           <Reveal variant="fade-right">
-            <div className="rounded-3xl border border-paper-line bg-white p-7 shadow-card sm:p-9">
+            <div className="rounded-3xl border border-forest-deep/15 bg-white p-7 shadow-card sm:p-9">
               <ContactForm />
             </div>
           </Reveal>

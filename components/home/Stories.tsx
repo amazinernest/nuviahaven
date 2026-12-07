@@ -1,7 +1,6 @@
 import Image from "next/image";
 import CTAButton from "@/components/CTAButton";
 import Reveal from "@/components/Reveal";
-import { images } from "@/lib/images";
 
 const impactAreas = [
   {
@@ -20,12 +19,12 @@ const impactAreas = [
 
 export default function Stories() {
   return (
-    <section className="section-y relative overflow-hidden bg-paper-deep">
+    <section className="section-y relative overflow-hidden bg-cream">
       <div className="container-x">
         <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <Reveal variant="fade-left">
             <figure>
-              <div className="relative aspect-[4/5] max-w-md overflow-hidden rounded-3xl shadow-soft">
+              <div className="relative aspect-[4/5] max-w-md overflow-hidden rounded-3xl border border-forest-deep/15 shadow-soft">
                 <Image
                   src="/images/organization/haven-impact-collage.jpg"
                   alt="Nuvia Haven impact collage featuring team, outreach programs, and youth support"
@@ -34,12 +33,12 @@ export default function Stories() {
                   className="object-cover"
                 />
               </div>
-              <figcaption className="mt-6 max-w-md">
-                <span className="font-display text-4xl italic leading-snug text-ink">
+              <figcaption className="mt-7 max-w-md">
+                <span className="font-serif text-2xl italic leading-snug text-forest-deep sm:text-3xl">
                   &ldquo;Every child deserves safety. Every older person deserves
                   dignity. Every life deserves hope.&rdquo;
                 </span>
-                <span className="mt-3 block font-mono text-xs uppercase tracking-[0.16em] text-clay">
+                <span className="mt-3 block font-mono text-xs uppercase tracking-[0.16em] text-orange">
                   Our founding conviction
                 </span>
               </figcaption>
@@ -49,20 +48,30 @@ export default function Stories() {
           <div>
             <Reveal variant="fade-right">
               <span className="eyebrow">Impact in Action</span>
-              <h2 className="mt-4 text-balance font-display text-3xl sm:text-4xl lg:text-[2.7rem]">
+              <h2 className="mt-4 text-balance font-display text-4xl uppercase leading-[1.02] text-forest-deep sm:text-5xl">
                 How our care becomes a real difference
               </h2>
             </Reveal>
+
             <div className="mt-10 space-y-8">
               {impactAreas.map((item, i) => (
-                <Reveal key={item.title} delay={i * 0.1} className="border-l-2 border-gold pl-6">
-                  <h3 className="font-display text-xl">{item.title}</h3>
-                  <p className="mt-2 leading-relaxed text-ink-soft">{item.body}</p>
+                <Reveal
+                  key={item.title}
+                  delay={i * 0.1}
+                  className="border-l-4 border-orange pl-6"
+                >
+                  <h3 className="font-display text-2xl uppercase text-forest-deep">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 leading-relaxed text-ink-soft">
+                    {item.body}
+                  </p>
                 </Reveal>
               ))}
             </div>
+
             <Reveal className="mt-10">
-              <CTAButton href="/gallery" variant="dark" withArrow>
+              <CTAButton href="/gallery" variant="dark" size="lg" withArrow>
                 See our work in photos
               </CTAButton>
             </Reveal>

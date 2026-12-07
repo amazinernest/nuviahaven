@@ -20,7 +20,7 @@ export default function ContactPage() {
         lede="Whether you want to donate, partner, volunteer, or find support — our team is here to guide you."
       />
 
-      <section className="section-y bg-paper">
+      <section className="section-y bg-cream">
         <div className="container-x">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
             <Reveal variant="fade-right">
@@ -34,8 +34,10 @@ export default function ContactPage() {
               </div>
             </Reveal>
             <Reveal variant="fade-left">
-              <div className="rounded-3xl border border-paper-line bg-paper-deep p-7 sm:p-9 lg:p-11">
-                <h2 className="font-display text-2xl">Send us a message</h2>
+              <div className="rounded-3xl border border-forest-deep/15 bg-white p-7 shadow-card sm:p-9 lg:p-11">
+                <h2 className="font-display text-3xl uppercase text-forest-deep">
+                  Send us a message
+                </h2>
                 <p className="mt-2 text-[0.97rem] leading-relaxed text-ink-soft">
                   Fill in the form and we&rsquo;ll get back to you as soon as we
                   can.

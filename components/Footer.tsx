@@ -15,10 +15,28 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-forest text-paper">
-      <div className="horizon" aria-hidden />
+    <footer className="relative bg-forest-deep text-cream">
       <div className="container-x relative z-10">
-        <div className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-10">
+        {/* Zuppo-inspired bold editorial footer statement */}
+        <div className="flex flex-col gap-6 border-b border-cream/15 py-14 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl">
+            <span className="eyebrow on-dark">
+              {organization.name} &middot; {organization.location}
+            </span>
+            <h2 className="mt-4 font-display text-4xl uppercase tracking-tight text-cream sm:text-5xl lg:text-6xl">
+              Caring today, building a{" "}
+              <span className="text-lime">better tomorrow.</span>
+            </h2>
+          </div>
+          <Link
+            href="/contact"
+            className="inline-flex w-fit items-center gap-2 rounded-full bg-orange px-7 py-3.5 text-sm font-bold text-cream transition-all duration-300 hover:-translate-y-0.5 hover:bg-lime hover:text-forest-deep"
+          >
+            Support Our Mission &rarr;
+          </Link>
+        </div>
+
+        <div className="grid gap-12 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-10">
           <div>
             <Logo
               variant="dark"

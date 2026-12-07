@@ -42,14 +42,14 @@ export default function Header() {
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-all duration-300",
           solid
-            ? "bg-paper/90 shadow-[0_4px_30px_rgba(18,49,46,0.08)] backdrop-blur-md"
+            ? "border-b border-forest-deep/10 bg-cream/95 backdrop-blur-md"
             : "bg-transparent"
         )}
       >
         <div className="container-x flex items-center justify-between gap-6 py-4">
           <Logo
             variant={solid ? "light" : "dark"}
-            brandClassName={solid ? "text-ink" : "text-paper"}
+            brandClassName={solid ? "text-forest-deep" : "text-cream"}
           />
 
           <nav aria-label="Primary" className="hidden lg:block">
@@ -65,14 +65,25 @@ export default function Header() {
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "relative rounded-full px-3.5 py-2 text-[0.95rem] font-medium transition-colors after:absolute after:inset-x-3.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100",
+                        "group relative inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-[0.95rem] font-semibold transition-colors",
                         active
-                          ? cn("after:scale-x-100", solid ? "text-clay" : "text-gold")
+                          ? solid
+                            ? "text-orange"
+                            : "text-lime"
                           : solid
-                            ? "text-ink-soft hover:text-ink"
-                            : "text-paper hover:text-gold"
+                            ? "text-ink-soft hover:text-forest-deep"
+                            : "text-cream/90 hover:text-lime"
                       )}
                     >
+                      <span
+                        className={cn(
+                          "h-1.5 w-1.5 rounded-full transition-transform duration-300",
+                          active
+                            ? "scale-100 bg-current"
+                            : "scale-0 bg-current group-hover:scale-100"
+                        )}
+                        aria-hidden
+                      />
                       {item.label}
                     </Link>
                   </li>
@@ -85,16 +96,16 @@ export default function Header() {
             <Link
               href="/contact"
               className={cn(
-                "hidden rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-300 sm:inline-flex",
+                "hidden rounded-full px-6 py-2.5 text-sm font-bold tracking-tight transition-all duration-300 sm:inline-flex",
                 solid
-                  ? "bg-gold text-forest hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-10px_rgba(228,163,53,0.6)]"
-                  : "bg-gold text-forest hover:-translate-y-0.5"
+                  ? "bg-orange text-cream hover:-translate-y-0.5 hover:bg-forest-deep"
+                  : "bg-lime text-forest-deep hover:-translate-y-0.5 hover:bg-cream"
               )}
             >
               Donate
             </Link>
 
-            {/* Classic Animated Mobile Toggle Button */}
+            {/* Mobile Toggle Button */}
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
@@ -102,12 +113,12 @@ export default function Header() {
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
               className={cn(
-                "relative z-50 inline-flex items-center gap-2.5 rounded-full px-4 py-2.5 text-xs font-semibold uppercase tracking-wider transition-all duration-300 shadow-sm border lg:hidden",
+                "relative z-50 inline-flex items-center gap-2.5 rounded-full border px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-all duration-300 lg:hidden",
                 open
-                  ? "bg-gold text-forest border-gold shadow-gold/20"
+                  ? "border-lime bg-lime text-forest-deep"
                   : solid
-                  ? "bg-paper-deep/90 text-ink border-paper-line hover:bg-paper-line"
-                  : "bg-white/15 text-paper border-white/25 hover:bg-white/25 backdrop-blur-md"
+                  ? "border-forest-deep/15 bg-cream-deep text-forest-deep hover:bg-cream"
+                  : "border-cream/25 bg-forest-deep/40 text-cream backdrop-blur-md hover:bg-forest-deep/60"
               )}
             >
               <span className="font-mono text-[0.7rem]">{open ? "Close" : "Menu"}</span>

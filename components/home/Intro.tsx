@@ -1,7 +1,6 @@
 import Image from "next/image";
 import CTAButton from "@/components/CTAButton";
 import Reveal from "@/components/Reveal";
-import { images } from "@/lib/images";
 
 const highlights = [
   "Safe shelters that protect and nurture",
@@ -13,38 +12,52 @@ const highlights = [
 
 export default function Intro() {
   return (
-    <section id="about" className="section-y bg-paper">
+    <section id="about" className="section-y bg-cream">
       <div className="container-x">
-        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+        <div className="grid items-center gap-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-20">
           <Reveal variant="fade-left">
-            <div className="relative h-[420px]">
-              <Image
-                src="/images/organization/haven-team-building.jpg"
-                alt="Nuvia Haven official team standing outside foundation building"
-                fill
-                sizes="(max-width: 1024px) 90vw, 45vw"
-                className="absolute left-0 top-0 z-20 h-[68%] w-[62%] rounded-2xl object-cover shadow-card"
-              />
-              <Image
-                src="/images/organization/elderly-care-gathering.jpg"
-                alt="Elderly care gathering outdoors in Ibadan"
-                fill
-                sizes="(max-width: 1024px) 90vw, 45vw"
-                className="absolute bottom-0 right-0 z-30 h-[54%] w-[50%] rounded-2xl border-[6px] border-paper object-cover shadow-card"
-              />
-              <Image
-                src="/images/organization/youth-outreach-underpass.jpg"
-                alt="Youth educational outreach under bridge"
-                fill
-                sizes="(max-width: 1024px) 90vw, 45vw"
-                className="absolute right-[4%] top-[4%] z-10 h-[42%] w-[40%] rounded-2xl object-cover shadow-sm opacity-95"
-              />
+            <div className="relative grid grid-cols-12 gap-4">
+              <div className="col-span-8 overflow-hidden rounded-3xl border border-forest-deep/10 shadow-card">
+                <div className="relative aspect-[4/3]">
+                  <Image
+                    src="/images/organization/haven-team-building.jpg"
+                    alt="Nuvia Haven official team standing outside foundation building"
+                    fill
+                    sizes="(max-width: 1024px) 65vw, 32vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+
+              <div className="col-span-4 self-end overflow-hidden rounded-2xl border border-forest-deep/10 shadow-card">
+                <div className="relative aspect-[3/4]">
+                  <Image
+                    src="/images/organization/youth-outreach-underpass.jpg"
+                    alt="Youth educational outreach under bridge"
+                    fill
+                    sizes="(max-width: 1024px) 30vw, 15vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+
+              <div className="col-span-9 col-start-3 -mt-8 overflow-hidden rounded-3xl border-4 border-cream shadow-soft">
+                <div className="relative aspect-[16/10]">
+                  <Image
+                    src="/images/organization/elderly-care-gathering.jpg"
+                    alt="Elderly care gathering outdoors in Ibadan"
+                    fill
+                    sizes="(max-width: 1024px) 75vw, 36vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
             </div>
           </Reveal>
 
           <Reveal variant="fade-right">
             <span className="eyebrow">Who We Are</span>
-            <h2 className="mt-4 text-balance font-display text-3xl sm:text-4xl lg:text-[2.7rem]">
+            <h2 className="mt-4 text-balance font-display text-4xl uppercase leading-[1.02] text-forest-deep sm:text-5xl">
               A safe, nurturing haven for the most vulnerable people in our
               community
             </h2>
@@ -56,20 +69,23 @@ export default function Intro() {
               partnership, we work every day to reduce the cycle of poverty and
               neglect.
             </p>
-            <ul className="mt-8 space-y-3">
-              {highlights.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-ink-soft">
-                  <span className="mt-1 flex h-6 w-6 flex-none items-center justify-center rounded-full bg-sage/20 text-sage">
-                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={3}>
-                      <path d="M20 6L9 17l-5-5" />
-                    </svg>
+
+            <ul className="mt-8 divide-y divide-forest-deep/10 border-y border-forest-deep/10">
+              {highlights.map((item, idx) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-4 py-3.5 text-[0.98rem] font-medium text-ink"
+                >
+                  <span className="font-mono text-xs font-semibold text-orange">
+                    0{idx + 1}
                   </span>
-                  {item}
+                  <span>{item}</span>
                 </li>
               ))}
             </ul>
+
             <div className="mt-9">
-              <CTAButton href="/about" variant="dark" withArrow>
+              <CTAButton href="/about" variant="dark" size="lg" withArrow>
                 Learn About Us
               </CTAButton>
             </div>

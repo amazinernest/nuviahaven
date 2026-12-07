@@ -16,23 +16,25 @@ export function ContactCard({
   href?: string;
 }) {
   return (
-    <div className="flex items-start gap-5 rounded-3xl border border-paper-line bg-white p-6">
-      <span className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-paper-deep text-clay">
+    <div className="flex items-start gap-5 rounded-3xl border border-forest-deep/12 bg-white p-6">
+      <span className="flex h-12 w-12 flex-none items-center justify-center rounded-2xl bg-cream-deep text-orange">
         {icon}
       </span>
       <div>
-        <h3 className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-ink-soft">
+        <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-ink-soft">
           {title}
         </h3>
         {href ? (
           <a
             href={href}
-            className="mt-1 block text-lg font-semibold underline-offset-4 hover:text-clay hover:underline"
+            className="mt-1 block text-lg font-semibold text-forest-deep underline-offset-4 hover:text-orange hover:underline"
           >
             {children}
           </a>
         ) : (
-          <p className="mt-1 text-lg font-semibold">{children}</p>
+          <p className="mt-1 text-lg font-semibold text-forest-deep">
+            {children}
+          </p>
         )}
       </div>
     </div>
@@ -66,7 +68,10 @@ export function ContactInfoGrid() {
       <ContactCard icon={<IconClock className="h-6 w-6" />} title="Contact Hours">
         <span className="block text-base font-normal leading-relaxed text-ink-soft">
           {organization.openingHours.map((row) => (
-            <span key={row.days} className="flex justify-between gap-6 border-b border-paper-line py-1.5 last:border-0">
+            <span
+              key={row.days}
+              className="flex justify-between gap-6 border-b border-forest-deep/10 py-1.5 last:border-0"
+            >
               <span className="font-medium text-ink">{row.days}</span>
               <span>{row.hours}</span>
             </span>

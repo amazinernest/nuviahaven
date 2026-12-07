@@ -20,7 +20,7 @@ export default function TeamPage() {
         lede="From the founder to the advisors guiding us, every member of the Nuvia Haven team is united by a commitment to vulnerable children and older people."
       />
 
-      <section className="section-y bg-paper">
+      <section className="section-y bg-cream">
         <div className="container-x">
           <Reveal>
             <SectionHeading

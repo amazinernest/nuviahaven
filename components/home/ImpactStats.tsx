@@ -51,21 +51,23 @@ function Counter({
 
   return (
     <div ref={ref} className="px-6 py-10 text-center sm:py-12">
-      <span className="block font-mono text-4xl text-gold sm:text-[2.9rem]">
+      <span className="block font-display text-5xl font-extrabold text-lime sm:text-6xl">
         {display}
         {suffix}
       </span>
-      <span className="mt-3 block text-sm text-paper/75">{label}</span>
+      <span className="mt-3 block font-mono text-xs uppercase tracking-wider text-cream/80">
+        {label}
+      </span>
     </div>
   );
 }
 
 export default function ImpactStats() {
   return (
-    <section className="bg-forest-mid py-4">
+    <section className="border-t border-cream/10 bg-forest py-4">
       <div className="container-x">
         <Reveal>
-          <div className="grid grid-cols-2 divide-paper/10 rounded-2xl bg-paper/5 md:divide-x lg:grid-cols-4">
+          <div className="grid grid-cols-2 divide-cream/15 md:divide-x lg:grid-cols-4">
             {organization.impactStats.map((stat) => (
               <Counter
                 key={stat.label}

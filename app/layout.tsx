@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Fraunces, Work_Sans, IBM_Plex_Mono } from "next/font/google";
+import {
+  Fira_Sans_Condensed,
+  Urbanist,
+  Merriweather,
+  IBM_Plex_Mono,
+} from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -7,15 +12,25 @@ import OrganizationJsonLd from "@/components/OrganizationJsonLd";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import { organization } from "@/lib/organization";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const firaCondensed = Fira_Sans_Condensed({
+  variable: "--font-fira-condensed",
   subsets: ["latin"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
-const workSans = Work_Sans({
-  variable: "--font-work-sans",
+const urbanist = Urbanist({
+  variable: "--font-urbanist",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const merriweather = Merriweather({
+  variable: "--font-merriweather",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -71,7 +86,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${workSans.variable} ${plexMono.variable}`}
+      className={`${firaCondensed.variable} ${urbanist.variable} ${merriweather.variable} ${plexMono.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-paper text-ink">
         <a

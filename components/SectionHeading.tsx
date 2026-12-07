@@ -28,13 +28,19 @@ export default function SectionHeading({
         className
       )}
     >
-      <span className={cn("eyebrow", dark && "on-dark", align === "center" && "justify-center")}>
+      <span
+        className={cn(
+          "eyebrow",
+          dark && "on-dark",
+          align === "center" && "justify-center"
+        )}
+      >
         {eyebrow}
       </span>
       <h2
         className={cn(
-          "mt-4 text-balance font-display text-3xl sm:text-4xl lg:text-[2.9rem] leading-[1.12]",
-          dark ? "text-paper" : "text-ink"
+          "mt-4 text-balance font-display text-4xl uppercase leading-[1.02] sm:text-5xl",
+          dark ? "text-cream" : "text-forest-deep"
         )}
       >
         {title}
@@ -43,7 +49,7 @@ export default function SectionHeading({
         <p
           className={cn(
             "mt-5 text-lg leading-relaxed",
-            dark ? "text-paper/75" : "text-ink-soft"
+            dark ? "text-cream/80" : "text-ink-soft"
           )}
         >
           {lede}
