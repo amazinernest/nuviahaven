@@ -105,7 +105,7 @@ export default function Header() {
               Donate
             </Link>
 
-            {/* Mobile Toggle Button */}
+            {/* Classic Mobile Hamburger Button */}
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
@@ -113,35 +113,34 @@ export default function Header() {
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
               className={cn(
-                "relative z-50 inline-flex items-center gap-2.5 rounded-full border px-4 py-2.5 text-xs font-bold uppercase tracking-wider transition-all duration-300 lg:hidden",
+                "relative z-50 flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-300 lg:hidden",
                 open
                   ? "border-lime bg-lime text-forest-deep"
                   : solid
-                  ? "border-forest-deep/15 bg-cream-deep text-forest-deep hover:bg-cream"
-                  : "border-cream/25 bg-forest-deep/40 text-cream backdrop-blur-md hover:bg-forest-deep/60"
+                  ? "border-forest-deep/15 bg-cream-deep/80 text-forest-deep hover:bg-cream"
+                  : "border-cream/25 bg-forest-deep/35 text-cream backdrop-blur-md hover:border-cream/50"
               )}
             >
-              <span className="font-mono text-[0.7rem]">{open ? "Close" : "Menu"}</span>
-              <div className="relative flex h-3.5 w-4 flex-col justify-between">
+              <span className="relative flex h-4 w-5 flex-col items-center justify-center">
                 <span
                   className={cn(
-                    "h-0.5 w-full rounded-full bg-current transition-transform duration-300 origin-top-left",
-                    open && "rotate-45 translate-x-0.5 -translate-y-0.5"
+                    "absolute h-[1.75px] w-5 rounded-full bg-current transition-all duration-300 ease-out",
+                    open ? "translate-y-0 rotate-45" : "-translate-y-[6px]"
                   )}
                 />
                 <span
                   className={cn(
-                    "h-0.5 w-full rounded-full bg-current transition-opacity duration-200",
-                    open && "opacity-0"
+                    "absolute h-[1.75px] w-5 rounded-full bg-current transition-all duration-200 ease-out",
+                    open ? "scale-x-0 opacity-0" : "scale-x-100 opacity-100"
                   )}
                 />
                 <span
                   className={cn(
-                    "h-0.5 w-full rounded-full bg-current transition-transform duration-300 origin-bottom-left",
-                    open && "-rotate-45 translate-x-0.5 translate-y-0.5"
+                    "absolute h-[1.75px] w-5 rounded-full bg-current transition-all duration-300 ease-out",
+                    open ? "translate-y-0 -rotate-45" : "translate-y-[6px]"
                   )}
                 />
-              </div>
+              </span>
             </button>
           </div>
         </div>
@@ -151,16 +150,16 @@ export default function Header() {
       <div
         id="mobile-menu"
         className={cn(
-          "fixed inset-0 z-40 flex flex-col bg-forest/98 text-paper backdrop-blur-2xl transition-all duration-500 lg:hidden overflow-y-auto",
-          open ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          "fixed inset-0 z-40 flex flex-col overflow-y-auto bg-forest-deep text-cream transition-all duration-500 lg:hidden",
+          open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         )}
       >
-        <div className="horizon" aria-hidden />
+        <div className="noise-dark absolute inset-0" aria-hidden />
 
         <div className="container-x relative z-10 flex min-h-full flex-col justify-between pt-28 pb-10">
-          <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
-            <span className="mb-2 block font-mono text-xs uppercase tracking-widest text-gold-soft">
-              Menu Navigation
+          <nav aria-label="Mobile Navigation" className="flex flex-col">
+            <span className="mb-3 block font-mono text-xs uppercase tracking-[0.16em] text-lime">
+              Navigation
             </span>
             {navItems.map((item, i) => {
               const active =
@@ -173,17 +172,24 @@ export default function Header() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "group flex items-center justify-between border-b border-paper/10 py-3.5 font-display text-2xl transition-all duration-300",
-                    open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
-                    active ? "text-gold font-semibold" : "text-paper/90 hover:text-gold"
+                    "group flex items-center justify-between border-b border-cream/10 py-3.5 font-display text-3xl uppercase tracking-tight transition-all duration-300",
+                    open ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0",
+                    active ? "text-lime" : "text-cream/90 hover:text-lime"
                   )}
-                  style={{ transitionDelay: open ? `${80 + i * 45}ms` : "0ms" }}
+                  style={{ transitionDelay: open ? `${60 + i * 40}ms` : "0ms" }}
                 >
-                  <span>{item.label}</span>
+                  <span className="flex items-baseline gap-3">
+                    <span className="font-mono text-xs text-cream/40">
+                      0{i + 1}
+                    </span>
+                    <span>{item.label}</span>
+                  </span>
                   <span
                     className={cn(
                       "h-2 w-2 rounded-full transition-all duration-300",
-                      active ? "bg-gold scale-100" : "bg-transparent scale-0 group-hover:bg-gold/50 group-hover:scale-75"
+                      active
+                        ? "scale-100 bg-lime"
+                        : "scale-0 bg-lime/60 group-hover:scale-75"
                     )}
                   />
                 </Link>
@@ -193,31 +199,31 @@ export default function Header() {
 
           <div
             className={cn(
-              "mt-8 pt-6 border-t border-paper/15 transition-all duration-500",
-              open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+              "mt-8 border-t border-cream/15 pt-6 transition-all duration-500",
+              open ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0"
             )}
-            style={{ transitionDelay: open ? "380ms" : "0ms" }}
+            style={{ transitionDelay: open ? "340ms" : "0ms" }}
           >
             <Link
               href="/contact"
-              className="flex w-full items-center justify-center rounded-full bg-gold py-3.5 font-display text-base font-bold text-forest shadow-lg transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98]"
+              className="flex w-full items-center justify-center rounded-full bg-orange py-3.5 text-base font-bold text-cream transition-colors hover:bg-lime hover:text-forest-deep"
             >
               Donate / Contact Us
             </Link>
 
-            <div className="mt-6 flex flex-col gap-2.5 font-mono text-xs text-paper/75 sm:flex-row sm:justify-around">
+            <div className="mt-5 flex flex-col gap-2.5 font-mono text-xs text-cream/75 sm:flex-row sm:justify-around">
               <a
                 href={`mailto:${organization.email}`}
-                className="flex items-center justify-center gap-2 rounded-xl border border-paper/15 bg-paper/5 px-4 py-2.5 transition-colors hover:border-gold hover:text-gold"
+                className="flex items-center justify-center gap-2 rounded-xl border border-cream/15 bg-forest/50 px-4 py-2.5 transition-colors hover:border-lime hover:text-lime"
               >
-                <IconMail className="h-4 w-4 text-gold" />
+                <IconMail className="h-4 w-4 text-lime" />
                 <span>{organization.email}</span>
               </a>
               <a
                 href={`tel:${organization.phoneRaw}`}
-                className="flex items-center justify-center gap-2 rounded-xl border border-paper/15 bg-paper/5 px-4 py-2.5 transition-colors hover:border-gold hover:text-gold"
+                className="flex items-center justify-center gap-2 rounded-xl border border-cream/15 bg-forest/50 px-4 py-2.5 transition-colors hover:border-lime hover:text-lime"
               >
-                <IconPhone className="h-4 w-4 text-gold" />
+                <IconPhone className="h-4 w-4 text-lime" />
                 <span>{organization.phone}</span>
               </a>
             </div>
