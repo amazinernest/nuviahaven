@@ -51,12 +51,14 @@ export default function Footer() {
             <div className="mt-6 flex gap-3">
               {organization.socials.map((social) => {
                 if (!social.href) return null;
-                const icon =
-                  social.label === "Instagram"
-                    ? socialIcons.instagram
-                    : social.label === "Facebook"
-                      ? socialIcons.facebook
-                      : socialIcons.twitter;
+                const iconMap: Record<string, React.ReactNode> = {
+                  Instagram: socialIcons.instagram,
+                  LinkedIn: socialIcons.linkedin,
+                  YouTube: socialIcons.youtube,
+                  Facebook: socialIcons.facebook,
+                  "X (Twitter)": socialIcons.twitter,
+                };
+                const icon = iconMap[social.label] ?? socialIcons.twitter;
                 return (
                   <a
                     key={social.label}

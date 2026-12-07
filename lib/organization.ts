@@ -130,5 +130,13 @@ export const organization = {
       label: "Instagram",
       href: "https://www.instagram.com/nuviahaven",
     },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/company/nuvia-haven/home/",
+    },
+    {
+      label: "YouTube",
+      href: "https://www.youtube.com/@NuviaHaven",
+    },
   ] as SocialLink[],
 } as const;
