@@ -5,6 +5,7 @@ import Pillars from "@/components/home/Pillars";
 import MissionVision from "@/components/home/MissionVision";
 import ImpactStats from "@/components/home/ImpactStats";
 import Programs from "@/components/home/Programs";
+import WebinarsSection from "@/components/home/WebinarsSection";
 import Team from "@/components/home/Team";
 import Stories from "@/components/home/Stories";
 import SupportCTA from "@/components/home/SupportCTA";
@@ -20,6 +21,7 @@ export default function HomePage() {
       <MissionVision />
       <ImpactStats />
       <Programs />
+      <WebinarsSection />
       <Team />
       <Stories />
       <SupportCTA />

@@ -9,6 +9,7 @@ const pages: Array<[string, string]> = [
   ["", "weekly"],
   ["/about", "monthly"],
   ["/our-work", "monthly"],
+  ["/webinars", "weekly"],
   ["/children", "monthly"],
   ["/older-people", "monthly"],
   ["/team", "monthly"],
