@@ -34,20 +34,22 @@ export type Webinar = {
     src: string;
     alt: string;
   };
+  youtubeUrl?: string;
+  youtubeId?: string;
   zoom: WebinarZoomDetails;
 };
 
 export const webinars: Webinar[] = [
   {
     slug: "understanding-loneliness-older-adults",
-    status: "upcoming",
-    badge: "Live Webinar",
+    status: "past",
+    badge: "Recorded Webinar",
     title:
       "Understanding Loneliness and Social Isolation Among Older Adults and How We Can Make a Difference",
     shortTitle:
       "Understanding Loneliness and Social Isolation Among Older Adults",
     summary:
-      "Join Prof. Oladipo Isiaka Oladele for a live community conversation on why loneliness and social isolation affect older adults—and practical ways families, caregivers, and communities can respond with dignity and care.",
+      "Watch the full recording of our live community conversation with Prof. Oladipo Isiaka Oladele on why loneliness and social isolation affect older adults—and practical ways families, caregivers, and communities can respond with dignity and care.",
     description: [
       "As people age, changes in health, mobility, family structure, and community ties can quietly leave older adults feeling disconnected and unseen. Left unaddressed, chronic loneliness and social isolation take a serious toll on both emotional and physical well-being.",
       "In this live Nuvia Haven Charity Foundation webinar, Prof. Oladipo Isiaka Oladele will unpack the root causes and warning signs of loneliness among older adults, and share practical, compassionate steps individuals, families, and community groups can take to build meaningful connection.",
@@ -72,6 +74,8 @@ export const webinars: Webinar[] = [
       src: "/images/webinars/loneliness-older-adults-webinar.jpg",
       alt: "Nuvia Haven Live Webinar poster: Understanding Loneliness and Social Isolation Among Older Adults with Prof. Oladipo Isiaka Oladele on December 19, 2026 at 5:00 PM WAT via Zoom",
     },
+    youtubeUrl: "https://youtu.be/2FmRdboQAm4?si=pQ9ioA_9suKeqeNH",
+    youtubeId: "2FmRdboQAm4",
     zoom: {
       joinUrl:
         "https://us02web.zoom.us/j/81172076677?pwd=ayuRNkd1p5G42qnaOg4AYOpkXIwSsj.1",
